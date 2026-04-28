@@ -5,13 +5,11 @@ Dit project is een interactieve verzameling van drie artikelen geschreven door j
 🔗 Live Projecten
 Bekijk de artikelen hier:
 
-AI-Slop & Sociale Media
+1) https://lighthearted-jelly-bdab70.netlify.app/ 
+2) https://splendid-malabi-3beaea.netlify.app/ 
+3) https://idyllic-alpaca-6f11cc.netlify.app/
 
-Vibecoding Gids
-
-Dario Amodei & Ethiek
-
-📝 Over de Opdracht
+Over de Opdracht
 Het doel van deze opdracht was om de volledige inhoud en de visuele identiteit van drie verschillende HTML-bestanden te behouden en deze te integreren in een gebruiksvriendelijke omgeving.
 
 Belangrijkste kenmerken:
@@ -21,7 +19,7 @@ Interactieve Navigatie: Gebruik van een navigatiemenu met anker-links voor snell
 
 Vibecoding: Een verkenning van hoe AI-systemen (zoals ChatGPT en Claude) kunnen helpen bij het bouwen van software en web-applicaties.
 
-💻 Technieken
+Technieken
 HTML5 & CSS3
 
 Responsive Web Design
