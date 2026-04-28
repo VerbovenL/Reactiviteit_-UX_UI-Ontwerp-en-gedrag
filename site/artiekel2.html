@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>De Helpdesk | Vibecoding</title>
+    <style>
+        :root {
+            --accent-blue: #0056b3;
+            --text-dark: #1a1a1a;
+            --text-gray: #555;
+            --bg-body: #fdfdfd;
+            --border-color: #eee;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: var(--bg-body);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Labels & Titels */
+        .kicker {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            color: var(--accent-blue);
+            font-weight: 800;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        h1 {
+            font-size: 3rem;
+            line-height: 1.1;
+            margin: 0 0 25px 0;
+            letter-spacing: -1px;
+        }
+
+        .lead {
+            font-size: 1.35rem;
+            font-weight: 700;
+            line-height: 1.45;
+            color: #333;
+            margin-bottom: 30px;
+            border-left: 4px solid var(--accent-blue);
+            padding-left: 20px;
+        }
+
+        /* Meta Data Bar */
+        .meta-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            margin-bottom: 35px;
+        }
+
+        .author-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-box img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-name {
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            font-size: 0.95rem;
+            display: block;
+        }
+
+        .pub-date {
+            font-family: Arial, sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-gray);
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            background: #fff;
+            border: 1px solid #ccc;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-family: Arial, sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Afbeeldingen */
+        .main-image { margin: 0 -20px 10px -20px; }
+        .main-image img { width: 100%; height: auto; display: block; }
+        
+        .inline-image {
+            margin: 35px 0;
+            text-align: center;
+        }
+        .inline-image img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+        }
+
+        .caption {
+            font-family: Arial, sans-serif;
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            margin-top: 10px;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        /* Tekst Content */
+        .article-content p {
+            font-size: 1.15rem;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            font-family: Arial, sans-serif;
+            font-size: 1.7rem;
+            margin-top: 45px;
+            margin-bottom: 20px;
+            color: #000;
+        }
+
+        .ad-box {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 35px 0;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        /* Footer Elementen */
+        .related-box {
+            background: #f4f4f4;
+            padding: 25px;
+            margin: 20px 0;
+            display: grid;
+            grid-template-columns: 1fr 140px;
+            gap: 20px;
+            align-items: center;
+            border-radius: 4px;
+        }
+
+        .related-label {
+            font-family: Arial, sans-serif;
+            font-weight: 800;
+            font-size: 0.75rem;
+            color: var(--accent-blue);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 30px 0;
+        }
+
+        .tag {
+            font-family: Arial, sans-serif;
+            font-size: 0.75rem;
+            padding: 5px 12px;
+            border: 1px solid #ddd;
+            text-decoration: none;
+            color: #333;
+            border-radius: 3px;
+        }
+
+        .report-link {
+            font-family: Arial, sans-serif;
+            font-size: 0.8rem;
+            color: var(--accent-blue);
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            .related-box { grid-template-columns: 1fr; }
+            .meta-bar { flex-direction: column; align-items: flex-start; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <p class="caption" style="margin-top: 0;">© De Standaard</p>
+        <span class="kicker">DE HELPDESK</span>
+        <h1>Vibecoding: zo maak je in enkele minuten je eigen games, websites en apps met AI</h1>
+        
+        <p class="lead">
+            Waarom zou je een app gebruiken die geld kost of een abonnement
+            vereist, en toch niet helemaal doet wat je nodig hebt? Met vibecoding
+            maak je een app of website op maat. Of liever: AI maakt die voor je.
+        </p>
+    </header>
+
+    <div class="main-image">
+        <img src="hoofd2.jpg" alt="Vibecoding Header">
+    </div>
+
+    <div class="meta-bar">
+        <div class="author-box">
+            <img src="dominique.jpg" alt="Dominique Deckmyn">
+            <div>
+                <span class="author-name">Dominique Deckmyn</span>
+                <span class="pub-date">23 januari 2026 om 23:59</span>
+            </div>
+        </div>
+        <div class="action-btns">
+            <button class="btn">🔊 Luisteren</button>
+            <button class="btn">📤 Delen</button>
+        </div>
+    </div>
+
+    <article class="article-content">
+        <p>Het is nog maar januari, maar ‘vibecoding’, ofwel coderen met AI, maakt al een goede kans om het woord van 2026 te worden. AI gebruiken om je eigen apps en websites te bouwen is eigenlijk al twee jaar in opmars. Maar de jongste weken lijkt het fenomeen in een stroomversnelling te zijn gekomen. Onder meer omdat de nieuwste versies van Claude, Gemini en ChatGPT zo betrouwbaar kunnen programmeren, dat je er zonder noemenswaardige voorkennis aan zou kunnen beginnen.</p>
+
+        <p>Maar is dat zo? Wel: ja en nee. Ja: een simpel programma, zoals een spelletje dat je in je browser kunt spelen, dat kun je nu werkelijk in een-twee-drie maken met alleen maar een prompt. Denk aan “maak een spel waarbij je cocktails moet mixen”. Al helpt het wel om eerst een paar handigheidjes te leren, wat we hieronder zullen doen.</p>
+
+        <div class="ad-box">
+            <img src="advertentiehandoek.png" alt="De Witte Lietaer Handdoeken" style="width: 110px;">
+            <div>
+                <strong>6 kwalitatieve keukenhanddoeken - De Witte Lietaer</strong><br>
+                100% katoen <br>
+                <span style="color: #d32f2f; font-weight: bold; font-size: 1.1rem;">24,95 i.p.v. 49,95 -50%</span>
+            </div>
+        </div>
+
+        <p>Wil je iets ambitieuzers ontwikkelen, zoals de gezinskalender-app die ik vorige week bouwde, dan moet je wel een beetje weten waar je mee bezig bent. Je hoeft niet te kunnen programmeren, je hoeft zelfs geen programmacode te kunnen lezen, wel moet je nadenken over wat je precies wilt bouwen en welke componenten daarvoor nodig zijn. Maar hier is het goede nieuws: je kunt klein beginnen en heel snel je grenzen verleggen.</p>
+
+        <h2>Een eenvoudig spel</h2>
+        <p>Hoe klein? Wel, laten we beginnen met zo’n spelletje. Open een chatbot naar keuze: Gemini, ChatGPT, Copilot, Claude. De gratis versie volstaat. En vraag om een simpel spel. Ik probeerde bijvoorbeeld: “Schrijf een spel waarbij een dinosaurus een bal moet koppen.”</p>
+
+        <div class="inline-image">
+            <img src="rex.png" alt="Dinosaurus spel screenshot">
+            <p class="caption">Dit spel in Javascript is gegenereerd door Gemini met één prompt: “Maak een spel waarbij een t-rex een bal moet koppen.”</p>
+        </div>
+
+        <p>Zowel Gemini als ChatGPT doet dat meestal in een paar seconden. Beide produceren dan een hoop code in een combinatie van HTML (de opmaaktaal van het web) en de programmeertaal Javascript. Wat doe je met die code? Die bewaar je in een document met de extensie ‘.html’, bijvoorbeeld ‘Mijnspelletje.html’ op je computer.</p>
+
+        <p>Op een Windows-pc:<br>
+        1) Klik op de code die de chatbot genereerde (meestal op het ‘copy’-knopje bovenaan of onderaan)<br>
+        2) Plak de code in een programma als Windows Kladblok of Macintosh TextEdit<br>
+        3) Bewaar het bestand met een naam als ‘dinospel.html’<br>
+        4) Klik op dinospel.html<br>
+        5) Het spel opent in je standaardbrowser. En spelen maar!</p>
+
+        <p>Als je Microsoft Kladblok gebruikt (dat op elke Windows-pc geïnstalleerd zou moeten zijn), moet je wel op één ding letten: het programma heeft de neiging om elk document te bewaren met de extensie “.txt”. Hou dus in de gaten dat hij er niet stiekem dinospel.html.txt van heeft gemaakt.</p>
+
+        <p>Ik vibecode het liefst op mijn laptop, maar het kan ook op een smartphone. Wil ik het programma dat ik op mijn pc maakte op mijn smartphone spelen, dan kan ik het bijvoorbeeld naar mijzelf e-mailen en op mijn smartphone de bijlage bewaren.</p>
+
+        <p>Lukt dat allemaal elke keer? Nee, maar meestal wel, eigenlijk. Soms begrijpt de chatbot je verkeerd, en moet je wat meer preciseren: “Schrijf het programma in Javascript en zet alles in één bestand.” En je kunt ook aanwijzingen geven over de visuele stijl (‘laat het eruitzien als een 8-bit computerspel’), de bediening (‘met de pijltjestoetsen’) of het spelverloop.</p>
+
+        <p>Vaak zit de eerste versie niet helemaal goed: er wordt geen score bijgehouden, bijvoorbeeld, of de voorwerpen in het spel bewegen te snel of juist te traag. Dan doe je een tweede ronde: je vraagt aan ChatGPT of Gemini om de nodige aanpassingen. En hop: een verbeterde versie verschijnt, die je op dezelfde manier op je harde schijf bewaart.</p>
+
+        <p>Op die manier krijg je meestal spelletjes die sterk geïnspireerd zijn op wat al bestaat. Maar het is zeker ook mogelijk om meer originele spelletjes te bouwen, als je een meer gedetailleerde beschrijving geeft. Stap voor stap uitbreiden met extra functies of effecten (geluid!) kan ook.</p>
+
+        <p>Zo bouwde ik in vijf stappen een ‘cocktailspel’, waarbij je in enkele seconden een cocktail moet mixen op basis van een recept. De eerste versie was wat saai, dus ik voegde er opties als ‘schudden’ en ‘parasolletje’ aan toe.</p>
+
+        <div class="inline-image">
+            <img src="coctail.png" alt="Cocktail spel screenshot" style="width: 320px;">
+            <p class="caption">ChatGPT schreef dit spel in een aantal stappen, na telkens een kleine bijsturing.</p>
+        </div>
+
+        <p>Elke keer dat een programma een foutmelding geeft, kleef je die foutmelding in ChatGPT met de vraag om die fout te repareren. Dat lukt vaak meteen, soms moet je een paar keer proberen.</p>
+
+        <h2>Ambitieuzer: een gezinskalender</h2>
+        <p>Na een tijdje durfde ik iets meer complexe apps aan. Terwijl de AI voor grafische apps zoals spelletjes en websites meestal spontaan naar HTML en Javascript zal grijpen, kom je voor apps met meer tekst of cijfers eerder bij de programmeertaal Python uit. Dat is een prachtige taal om mee aan de slag te gaan, maar je moet wel eerst een werkende Python-omgeving op je computer hebben staan. Installeer gratis de recentste versie van Python via python.org.</p>
+
+        <p>Wil je iets met Python uitproberen, dan kun je op dezelfde manier te werk gaan als met Javascript: ChatGPT of Gemini schrijft de code, je plakt die in Kladblok en bewaart hem op je harde schijf – maar nu met de extensie ‘.py’. Om hem uit te voeren, moet je dan, vanaf de opdrachtprompt, in de juiste map gaan staan en ‘python mijnprogramma.py’ intikken. Beetje omslachtig, dus.</p>
+
+        <p>Voor mijn app Gezinskalender gebruikte ik toch maar Javascript. Het moest een app worden voor alle leden van een gezin. Eentje waarin ze elkaars activiteiten zien, maar bijvoorbeeld ook kunnen zien wie van de ouders het zoontje op dinsdagavond naar de voetbaltraining moet brengen. Ieder gezinslid moet een activiteit kunnen toevoegen.</p>
+
+        <p>Dat is te ingewikkeld voor een programma van één bestand. De app bestaat dus, opnieuw, uit HTML en Javascript. De tabel met alle activiteiten moet toegankelijk zijn voor iedereen en moet dus ergens centraal worden bewaard. ChatGPT suggereerde een paar opties, ik koos daaruit Supabase, een cloud-database. Om iedereen toegang te geven tot dezelfde versie van het programma, heb ik het ‘gehost’ op een site die Vercel heet. Op beide sites maakte ik gratis accounts aan. Ik liet me elke stap in detail uitleggen door ChatGPT, het lukte zonder dat ik iets moest leren over Vercel of Supabase.</p>
+
+        <p>Ik besliste uiteindelijk, alweer op advies van ChatGPT, om mijn programma niet zomaar op mijn harde schijf te bewaren maar op de gespecialiseerde website Github, met een gratis account. Github houdt alle veranderingen aan je programma bij, zodat je altijd kunt terugkeren naar een eerdere, werkende versie.</p>
+
+        <div class="inline-image">
+            <img src="planning.png" alt="Gezinskalender app interface">
+            <p class="caption">Deze gezinskalender draait op smartphone en pc, de gegevens worden in de “cloud” bewaard. De eerste versie werd geschreven door ChatGPT, maar de afwerking gebeurde met hulp van ChatGPT Codex.</p>
+        </div>
+
+        <p>ChatGPT stelde voor eerst een versie te maken met minimale functionaliteit. Die bestond al uit een viertal verschillende bestanden die ik telkens, met de juiste naam, in dezelfde map moest bewaren. Bij foutmeldingen plakte ik die melding opnieuw in ChatGPT, dat een verbeterde versie van de bestanden maakte. Ja, dat kan behoorlijk omslachtig worden.</p>
+
+        <p>Met al dat knippen en plakken was ik zo al snel drie uur bezig. Het resultaat: een werkende app, maar wel een die er nogal belabberd uitzag en waar je, bijvoorbeeld, een activiteit wel kon toevoegen maar niet kon wissen of wijzigen.</p>
+
+        <h2>Echt agentic werken</h2>
+        <p>Wie verder wil gaan dan dat – zonder zelf te gaan programmeren – moet ‘agentic’ gaan werken: met een AI-systeem dat zelfstandig aan de slag gaat en je programmabestanden kan zien en zelf kan wijzigen. Dan gaat alles veel sneller en kun je eigenlijk haast alles bouwen. Je kunt de werking en de vormgeving eindeloos verfijnen. Maar je moet wel een beetje begrijpen waar je mee bezig bent.</p>
+
+        <p>Je hoort dezer dagen veel over Claude Code, maar ik opteerde voor het gelijkaardige ChatGPT Codex. Dat vereist de betaalversie van ChatGPT, ChatGPT Plus (23 euro per maand). Codex is een ‘agent’: je geeft nog altijd een instructie via een tekstprompt, maar dan gaat de AI zelfstandig verschillende stappen na elkaar zetten en zelf ook eigen wijzigingen voorstellen. Je moet alleen nog af en toe op ‘ja’ klikken.</p>
+
+        <p>Er zijn ook talloze gespecialiseerde vibecoding-instrumenten, zoals Cursor, Replit en Lovable. Die laatste twee heb ik vrij uitgebreid uitgeprobeerd, ze werken minstens even goed als Codex en hebben een rijkere interface. Het probleem is dat je er doorgaans niet in slaagt om een app helemaal af te werken met de gratis versie van Replit of Lovable, dus je moet betalen – en dan betaal ik liever voor ChatGPT Plus of Gemini Pro, zodat ik én kan vibecoden én een betere chatbot ter beschikking heb.</p>
+
+        <p>Mijn Gezinskalender besloot ik dus verder af te werken met ChatGPT Codex. Dat kan gewoon op het web, maar ik installeerde het programma ChatGPT Codex CLI. Zo had Codex rechtstreeks toegang tot de bestanden op mijn pc. En, simpel gezegd: wat toen gebeurde, lijkt wel toverij. Stap voor stap begon Codex mijn programma te verbeteren, op basis van mijn suggesties maar ook op eigen initiatief. Twintig minuten later leek de app eigenlijk klaar om in de app stores van Apple en Google aan te bieden (behalve dat het, strikt gesproken, geen echte app maar een Progressive Web App is: je kunt haar bewaren met een icoontje op je smartphone-scherm, maar je downloadt haar niet via de appstore).</p>
+
+        <p>In totaal heeft mijn afgewerkte Gezinskalender mij een halve dag werk gekost. Maar in die tijd heb ik enorm veel geleerd en bijvoorbeeld ook accounts op Supabase en Vercel gemaakt. Ik weet zeker dat ik een app van deze complexiteit een volgende keer in de helft van die tijd in elkaar gestoken krijg.</p>
+
+        <h2>Voorkennis</h2>
+        <p>Nog een tip voor wie zijn weg zoekt in vibecoding: in plaats van Kladblok te gebruiken, heb ik intussen een ander gratis programma van Microsoft geïnstalleerd, VS Code. Met Codex, VS Code en Github, soms nog gecombineerd met Supabase en Vercel, kun je haast alles bouwen. Letterlijk zonder een lijn code te schrijven, of zelfs maar te lezen.</p>
+
+        <p>Tussen mijn eerste Javascript-game en de apps die ik nu met Codex bouw, moest ik wel heel wat kennis opbouwen over al die componenten. Ik schat dat ik daar twee of drie dagen over heb gedaan.</p>
+
+        <p>Hoe groot je voorkennis is, maakt een verschil. Ik heb in mijn jeugd wat leren programmeren, in de programmeertaal Basic (op een Sinclair ZX-81, heus!). Net voldoende om een beetje te begrijpen wat er aan het gebeuren is als die chatbot code genereert. Dat heeft mij zeker geholpen, maar mensen zonder enige programmeerkennis slagen erin om gelijkaardige apps te vibecoden.</p>
+
+        <p>Nog iets: agentic programmeren evolueert momenteel razendsnel. Wat zes maanden geleden uren werk kostte, komt nu in één keer uit ChatGPT gerold. Iets vrij complex als mijn Gezinskalender duurt nu enkele uren, maar kun je over een paar weken of maanden waarschijnlijk met twee-drie prompts genereren.</p>
+
+        <p style="font-style: italic; margin-top: 30px;">Technocraat Dominique Deckmyn is elke vrijdag te horen in de podcast ‘Bits & atomen’.</p>
+    </article>
+
+    <div class="related-box">
+        <div>
+            <span class="related-label">LEES OOK</span>
+            <strong style="font-size: 1.1rem;">Echt waar: niks AI</strong>
+        </div>
+        <div style="background: #ddd; width: 100px; height: 60px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: #777;">START SPEL</div>
+    </div>
+
+    <div class="related-box">
+        <div>
+            <span class="related-label">LEES OOK</span>
+            <strong style="font-size: 1.1rem;">Mijn destructieve cyberhuwelijk met Claude</strong>
+        </div>
+        <img src="advertentiehuwlijk.png" alt="Gerelateerd artikel afbeelding" style="width: 100%; border-radius: 2px;">
+    </div>
+
+    <div class="tag-list">
+        <a href="#" class="tag">Inspiratie</a>
+        <a href="#" class="tag">De helpdesk</a>
+        <a href="#" class="tag">Helpdesk</a>
+    </div>
+
+    <footer style="margin-top: 50px; padding-top: 20px; border-top: 1px solid #ddd;">
+        <p style="font-family: Arial; font-size: 0.8rem;">
+            Fout gezien? <a href="#" class="report-link">Meld het ons hier</a>
+        </p>
+    </footer>
+</div>
+
+</body>
+</html>

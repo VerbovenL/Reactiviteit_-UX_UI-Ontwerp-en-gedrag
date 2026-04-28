@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>De Technocraat | Dario Amodei</title>
+    <style>
+        :root {
+            --accent-blue: #0056b3;
+            --text-dark: #1a1a1a;
+            --text-gray: #555;
+            --bg-body: #fdfdfd;
+            --border-color: #eee;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: var(--bg-body);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .kicker {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            color: var(--accent-blue);
+            font-weight: 800;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            line-height: 1.1;
+            margin: 0 0 25px 0;
+            letter-spacing: -1px;
+        }
+
+        .lead {
+            font-size: 1.35rem;
+            font-weight: 700;
+            line-height: 1.45;
+            color: #333;
+            margin-bottom: 30px;
+            border-left: 4px solid var(--accent-blue);
+            padding-left: 20px;
+        }
+
+        .meta-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            margin-bottom: 35px;
+        }
+
+        .author-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-box img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-name {
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            font-size: 0.95rem;
+            display: block;
+        }
+
+        .pub-date {
+            font-family: Arial, sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-gray);
+        }
+
+        .main-image { margin: 0 -20px 10px -20px; }
+        .main-image img { width: 100%; height: auto; display: block; }
+
+        .caption {
+            font-family: Arial, sans-serif;
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            margin-top: 10px;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .article-content p {
+            font-size: 1.15rem;
+            margin-bottom: 25px;
+        }
+
+        .ad-box {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 35px 0;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .related-box {
+            background: #f4f4f4;
+            padding: 25px;
+            margin: 20px 0;
+            display: grid;
+            grid-template-columns: 1fr 140px;
+            gap: 20px;
+            align-items: center;
+            border-radius: 4px;
+        }
+
+        .related-label {
+            font-family: Arial, sans-serif;
+            font-weight: 800;
+            font-size: 0.75rem;
+            color: var(--accent-blue);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 30px 0;
+        }
+
+        .tag {
+            font-family: Arial, sans-serif;
+            font-size: 0.75rem;
+            padding: 5px 12px;
+            border: 1px solid #ddd;
+            text-decoration: none;
+            color: #333;
+            border-radius: 3px;
+        }
+
+        .btn {
+            background: #fff;
+            border: 1px solid #ccc;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-family: Arial, sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            .related-box { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <p class="caption" style="margin-top: 0;">Dario Amodei neemt heel nadrukkelijk een ethisch standpunt in over AI. © getty</p>
+        <span class="kicker">DE TECHNOCRAAT</span>
+        <h1>Was het verzet van Dario Amodei tegen minister Hegseth het “Ik ben Spartacus!”-moment van Silicon Valley?</h1>
+        
+        <p class="lead">
+            Het verzet van Dario Amodei tegen minister van “Oorlog” Pete Hegseth, en de rechtszaak waar dat nu op uitdraait, lijkt steeds meer op een keerpunt. Al keert Silicon Valley nooit meer terug naar vroeger.
+        </p>
+    </header>
+
+    <div class="main-image">
+        <img src="hoofd3.jpg" alt="Dario Amodei">
+    </div>
+
+    <div class="meta-bar">
+        <div class="author-box">
+            <img src="dominique.jpg" alt="Dominique Deckmyn">
+            <div>
+                <span class="author-name">Dominique Deckmyn</span>
+                <span class="pub-date">13 maart 2026 om 23:59</span>
+            </div>
+        </div>
+        <div>
+            <button class="btn">🔊 Luisteren</button>
+            <button class="btn">📤 Delen</button>
+        </div>
+    </div>
+
+    <article class="article-content">
+        <p>Big tech schaarde zich deze week haast eenstemmig achter Dario Amodei, de bevlogen en tegendraadse oprichter van Anthropic die de confrontatie met Maga (Make America Great Again) aandurft. Wie had dat zien aankomen? Ze doen dat weliswaar niet via grote publieke verklaringen. En ze hoeden er zich voor om Trump frontaal aan te vallen.</p>
+
+        <p>De kritiek zit, in advocatentaal omzwachteld, in een aantal zogenoemde amicus briefs, documenten waarin deze bedrijven hun steun uitspreken voor Anthropic in zijn juridische strijd tegen het Pentagon.</p>
+
+        <p>Toch staat er rake taal in. De strafmaatregel die minister van “Oorlog” Pete Hegseth Anthropic oplegt, namelijk het uitroepen tot “risico voor de toeleveringsketen”, creëert “een cultuur van dwang, medeplichtigheid en stilte waarbij het publiek begrijpt dat de regering alle middelen waarover het beschikt zal gebruiken om te straffen wie het aandurft het oneens te zijn”. En dat staat in een document dat – indirect – ondertekend is door Amazon, Google en Apple (via de belangengroep Chamber of Progress).</p>
+
+        <div class="ad-box">
+            <img src="advertentie.png" alt="Smartwatch" style="width: 110px;">
+            <div>
+                <strong>Smartwatch Ultra 3 - OOQE</strong><br>
+                Geavanceerde, ronde smartwatch met uitgebreide functies…<br>
+                <span style="color: #d32f2f; font-weight: bold; font-size: 1.1rem;">54,95 i.p.v. 149,95 -63%</span>
+            </div>
+        </div>
+
+        <p>Is dit nu het “Ik ben Spartacus!’” moment van Silicon Valley? Nee, daarvoor is het allemaal veel te voorzichtig. Chamber of Progress argumenteert vooral dat Anthropics recht op vrije meningsuiting wordt geschonden. Het is Anthropics goed recht om ethische bezwaren te formuleren, zeggen ze. Microsoft gaat, opmerkelijk, net iets verder: het spreekt zelfs voorzichtige steun uit voor die ethische bezwaren, met heel wat mitsen en maren.</p>
+
+        <p>Heeft big tech deze week echt een bocht genomen? Waarschijnlijk wel. Of dat is vanwege het inspirerende voorbeeld van Amodei, of omdat ze voelen dat de politieke wind stilaan van richting verandert: moeilijk te zeggen. Maar hoe dan ook: het wordt niet meer zoals vroeger. We zullen van deze ceo’s de komende jaren waarschijnlijk weinig politieke gevoelige uitspraken horen.</p>
+
+        <p>Tegenwoordig hebben de werknemers van Silicon Valley veel minder in de pap te brokken, en dat merk je. Met één uitzondering, weliswaar: de paar honderd AI-experts die de meest geavanceerde LLM’s kunnen bouwen. Die zijn zo in trek, en zo rijk, dat ze wél nog de luxe hebben om volgens hun overtuiging te handelen.</p>
+
+        <p>Daarom is het waarschijnlijk geen toeval dat de technologiebedrijven net nu en in deze zaak beslissen hun rug te rechten: Amodei neemt heel nadrukkelijk en moedig een ethisch standpunt in over AI. Dat is bij die topontwikkelaars erg goed ontvangen.</p>
+    </article>
+
+    <div class="related-box">
+        <div>
+            <span class="related-label">LEES OOK</span>
+            <strong style="font-size: 1.1rem;">ChatGPT boycotten, of meteen de hele big tech?</strong>
+        </div>
+        <img src="Schermafbeelding 2026-04-28 160954.png" alt="Gerelateerd artikel" style="width: 100%; border-radius: 2px;">
+    </div>
+
+    <div class="tag-list">
+        <a href="#" class="tag">Cultuur en media</a>
+        <a href="#" class="tag">De Technocraat</a>
+        <a href="#" class="tag">Artificiële intelligentie</a>
+    </div>
+
+    <footer style="margin-top: 50px; padding-top: 20px; border-top: 1px solid #ddd;">
+        <p style="font-family: Arial; font-size: 0.8rem;">
+            Fout gezien? <a href="#" style="color: var(--accent-blue);">Meld het ons hier</a>
+        </p>
+    </footer>
+</div>
+
+</body>
+</html>
